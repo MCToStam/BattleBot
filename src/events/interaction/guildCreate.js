@@ -59,7 +59,7 @@ module.exports = async (client, guild) => {
         section
           .addTextDisplayComponents((textDisplay) =>
             textDisplay.setContent(
-              `${client.user.username} ${inviter ? `${translate(currentLang, "container.invitation.join.description1")} <@${inviter?.id}> ${translate(currentLang, "container.invitation.join.description2")} ` : ""}${translate(currentLang, "container.invitation.join.description3")} ${client.guilds.cache.size} ${client.guilds.cache.size > 1 ? translate(currentLang, "container.invitation.guilds.plural") : translate(currentLang, "container.invitation.guilds.singular")}.\n\n> ${translate(currentLang, "container.invitation.name")} : ${escapedServerName}\n> ${guild.memberCount > 1 ? translate(currentLang, "container.invitation.members.plural") : translate(currentLang, "container.invitation.members.singular")} : ${guild.memberCount}\n> ${translate(currentLang, "container.invitation.owner")} : <@${guild.ownerId}>\n> ${translate(currentLang, "container.invitation.creationDate")} : <t:${creationTimestamp}:R>`,
+              `${translate(currentLang, "container.invitation.join.description", { robotName: client.user.username, inviter: inviter, serverNumber: client.guilds.cache.size })}\n\n> ${translate(currentLang, "container.invitation.name")} : ${escapedServerName}\n> ${guild.memberCount > 1 ? translate(currentLang, "container.invitation.members.plural") : translate(currentLang, "container.invitation.members.singular")} : ${guild.memberCount}\n> ${translate(currentLang, "container.invitation.owner")} : <@${guild.ownerId}>\n> ${translate(currentLang, "container.invitation.creationDate")} : <t:${creationTimestamp}:R>`,
             ),
           )
           .setThumbnailAccessory((thumbnail) =>
@@ -69,7 +69,7 @@ module.exports = async (client, guild) => {
     } else {
       container.addTextDisplayComponents((textDisplay) =>
         textDisplay.setContent(
-          `${client.user.username} ${inviter ? `${translate(currentLang, "container.invitation.join.description1")} <@${inviter?.id}> ${translate(currentLang, "container.invitation.join.description2")} ` : ""}${translate(currentLang, "container.invitation.join.description3")} ${client.guilds.cache.size} ${client.guilds.cache.size > 1 ? translate(currentLang, "container.invitation.guilds.plural") : translate(currentLang, "container.invitation.guilds.singular")}.\n\n> ${translate(currentLang, "container.invitation.name")} : ${escapedServerName}\n> ${guild.memberCount > 1 ? translate(currentLang, "container.invitation.members.plural") : translate(currentLang, "container.invitation.members.singular")} : ${guild.memberCount}\n> ${translate(currentLang, "container.invitation.owner")} : <@${guild.ownerId}>\n> ${translate(currentLang, "container.invitation.creationDate")} : <t:${creationTimestamp}:R>`,
+          `${translate(currentLang, "container.invitation.join.description", { robotName: client.user.username, inviter: inviter, serverNumber: client.guilds.cache.size })}\n\n> ${translate(currentLang, "container.invitation.name")} : ${escapedServerName}\n> ${guild.memberCount > 1 ? translate(currentLang, "container.invitation.members.plural") : translate(currentLang, "container.invitation.members.singular")} : ${guild.memberCount}\n> ${translate(currentLang, "container.invitation.owner")} : <@${guild.ownerId}>\n> ${translate(currentLang, "container.invitation.creationDate")} : <t:${creationTimestamp}:R>`,
         ),
       );
     }

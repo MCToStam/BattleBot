@@ -107,7 +107,7 @@ const init = async () => {
     const slashCmd = cmd.filter((c)=> c.data.name === "cmd")
     await guildCmds
       .set(slashCmd.map((c) => c.data))
-      .catch((e) => log(e`, "error", "red"));
+      .catch((e) => log(e, "error", "red"));
   });*/
 };
 

@@ -2,10 +2,6 @@ const { ActivityType } = require("discord.js");
 const cron = require("node-cron");
 const log = require("../../../util/module/log");
 
-const updateMaps = require("../../../util/updateMaps");
-const { syncClans, syncClanStats } = require("../../../util/syncClans");
-const { syncPlayers } = require("../../../util/syncPlayers");
-
 const evalFn = (c) => ({
   guilds: c.guilds.cache.size,
 });
@@ -63,35 +59,5 @@ module.exports = async (client) => {
   cycleStatus(client);
 
   if (!client.shard || client.shard.ids.includes(0)) {
-    cron.schedule(
-      "0 0 * * *",
-      async () => {
-        await updateMaps();
-      },
-      {
-        timezone: "Europe/Paris",
-      },
-    );
-
-    cron.schedule(
-      "0 0 * * *",
-      async () => {
-        await syncClans();
-        await syncPlayers();
-      },
-      {
-        timezone: "Europe/Paris",
-      },
-    );
-
-    cron.schedule(
-      "0 * * * *",
-      async () => {
-        await syncClanStats();
-      },
-      {
-        timezone: "Europe/Paris",
-      },
-    );
   }
 };

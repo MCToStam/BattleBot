@@ -8,6 +8,56 @@
       },
       "title": "Configuration",
       "language": { "text": "Langage", "select": "Choisit ta langue" }
+    },
+    "player": {
+      "data": {
+        "name": "joueur",
+        "description": "Obtient les informations d'un joueur",
+        "options": {
+          "pseudonym": {
+            "name": "pseudonyme",
+            "description": "Pseudonyme du joueur"
+          }
+        }
+      },
+      "select": {
+        "placeholder": "Choisi une catégorie",
+        "home": "Accueil",
+        "game": "Dernières Parties Jouées",
+        "game_no": "Battlelands ne permet pas encore de connaitre les dernières parties jouées, peut-être bientôt ?"
+      },
+      "global": {
+        "nameColor": {
+          "title": "Couleur du Nom",
+          "undefined": "Aucune couleur de nom"
+        },
+        "skin": {
+          "title": "Skin Équipé",
+          "undefined": "Aucun skin équipé"
+        },
+        "banned": {
+          "title": "Joueur Bannis",
+          "yes": "Oui",
+          "no": "Non"
+        },
+        "friendCode": "Code d'Ami",
+        "created": "Date de Création du Compte",
+        "lastLogin": "Date de la Dernière Connexion"
+      },
+      "stats": {
+        "wins": "Nombre Total de Victoire",
+        "xp": "XP",
+        "kills": "Nombre de Kill Éffectué",
+        "matchesPlayed": "Nombre de Partie Jouée",
+        "trophiesSeason14": "Nombre de Trophé",
+        "damage": "Nombre de Dégât Infligé"
+      },
+      "error": {
+        "undefined": {
+          "title": "Joueur Introuvable",
+          "description": "Ce joueur n'a pas été trouvé dans les données de Battlelands."
+        }
+      }
     }
   },
   "container": {
@@ -36,13 +86,11 @@
       },
       "join": {
         "title": "Serveur Invité",
-        "description1": "a été invité par",
-        "description2": "et",
-        "description3": "a maintenant"
+        "description": "{{robotName}}{{#if inviter}} a été invité par {{inviter}} et{{/if}} a maintenant {{serverNumber}} {{plural:serverNumber|one=serveur|other=serveurs}}."
       },
       "leave": {
         "title": "Serveur Quitté",
-        "description1": "a quitté un serveur et a maintenant"
+        "description": "{{robotName}} a maintenant {{serverNumber}} {{plural:serverNumber|one=serveur|other=serveurs}}."
       },
       "guilds": { "singular": "serveur", "plural": "serveurs" },
       "name": "Nom",

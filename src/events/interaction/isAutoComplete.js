@@ -1,6 +1,4 @@
-const { getGuildInfo } = require("../../../util/i18n");
-const Clan = require("../../../util/database/models/Clan");
-const Map = require("../../../util/database/models/Map");
+const { getGuildInfo, translate } = require("../../../util/i18n");
 
 module.exports = async (client, interaction) => {
   const guildInfo = await getGuildInfo(interaction.locale, interaction.guild);
@@ -10,50 +8,24 @@ module.exports = async (client, interaction) => {
 
   const input = focusedOption.value.toLowerCase();
 
-  if (focusedOption.name === "tag") {
-    const clans = await Clan.find({
-      $or: [
-        {
-          name: {
-            $regex: input,
-            $options: "i",
-          },
-        },
-        {
-          tag: {
-            $regex: input,
-            $options: "i",
-          },
-        },
-      ],
-    })
-      .limit(25)
-      .lean();
-
-    await interaction.respond(
-      clans.map((clan) => ({
-        name: `${clan.name} [${clan.tag}]`,
-        value: clan.tag,
-      })),
+  if (
+    focusedOption.name ===
+    translate("en", "commands.player.data.options.pseudonym.name")
+  ) {
+    const response = await fetch(
+      `https://api.blrreborn.com/api/v1/players?name=${input}&limit=100`,
+      {
+        method: "GET",
+        headers: { Authorization: `Bearer ${process.env.BATTLELANDS_API_KEY}` },
+      },
     );
-  } else if (focusedOption.name === "name") {
-    const maps = await Map.find().lean();
 
-    const filteredMaps = maps
-      .filter((mapInfo) => {
-        if (
-          (mapInfo.translations[currentLang] || mapInfo.id)
-            .toLowerCase()
-            .includes(input)
-        )
-          return true;
-      })
-      .slice(0, 25);
+    const data = await response.json();
 
     await interaction.respond(
-      filteredMaps.map((mapInfo) => ({
-        name: mapInfo.translations[currentLang] || mapInfo.id,
-        value: mapInfo.id,
+      (data?.players ?? []).slice(0, 25).map((player) => ({
+        name: String(player.displayName).slice(0, 100),
+        value: String(player.playFabId),
       })),
     );
   }

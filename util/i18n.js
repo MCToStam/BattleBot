@@ -62,7 +62,7 @@ async function getGuildInfo(clientLanguage, guild) {
   };
 
   if (!info.language && (guild?.preferredLocale || clientLanguage)) {
-    const base = guild.preferredLocale.split("-")[0] || clientLanguage;
+    const base = guild?.preferredLocale.split("-")[0] || clientLanguage;
     if (locales.has(base)) info.language = base;
   }
 
@@ -102,24 +102,54 @@ function resolveKey(obj, key) {
     .reduce((acc, part) => (acc != null ? acc[part] : undefined), obj);
 }
 
-function interpolate(str, params) {
+function interpolate(str, params, lang) {
   if (!params) return str;
+
+  str = str.replace(
+    /{{\s*#if\s+(\w+)\s*}}([\s\S]*?)(?:{{\s*else\s*}}([\s\S]*?))?{{\s*\/if\s*}}/g,
+    (_, name, thenPart, elsePart = "") => (params[name] ? thenPart : elsePart),
+  );
+
+  str = str.replace(
+    /{{\s*plural:(\w+)\s*\|([^}]*?)\s*}}/g,
+    (match, name, rawForms) => {
+      const n = Number(params[name]);
+      if (Number.isNaN(n)) return match;
+
+      const forms = Object.fromEntries(
+        rawForms
+          .split("|")
+          .filter((f) => f.includes("="))
+          .map((f) => {
+            const i = f.indexOf("=");
+            return [f.slice(0, i).trim(), f.slice(i + 1).trim()];
+          }),
+      );
+
+      const category = new Intl.PluralRules(lang).select(n);
+      return forms[String(n)] ?? forms[category] ?? forms.other ?? match;
+    },
+  );
+
   return str.replace(/{{\s*(\w+)\s*}}/g, (_, name) =>
     params[name] !== undefined ? params[name] : `{{${name}}}`,
   );
 }
 
 function translate(lang, key, params) {
-  const table = locales.get(lang) || locales.get(DEFAULT_LANG);
+  const effectiveLang = locales.has(lang) ? lang : DEFAULT_LANG;
+  const table = locales.get(effectiveLang);
   let value = resolveKey(table, key);
 
-  if (value === undefined && lang !== DEFAULT_LANG) {
+  if (value === undefined && effectiveLang !== DEFAULT_LANG) {
     value = resolveKey(locales.get(DEFAULT_LANG), key);
   }
 
   if (value === undefined) return key;
 
-  return typeof value === "string" ? interpolate(value, params) : value;
+  return typeof value === "string"
+    ? interpolate(value, params, effectiveLang)
+    : value;
 }
 
 function availableLanguages() {

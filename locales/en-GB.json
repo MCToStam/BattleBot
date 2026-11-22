@@ -8,6 +8,56 @@
       },
       "title": "Configuration",
       "language": { "text": "Language", "select": "Choose your language" }
+    },
+    "player": {
+      "data": {
+        "name": "player",
+        "description": "Gets a player's information",
+        "options": {
+          "pseudonym": {
+            "name": "pseudonym",
+            "description": "Player's nickname"
+          }
+        }
+      },
+      "select": {
+        "placeholder": "Select a category",
+        "home": "Home",
+        "game": "Latest Matches",
+        "game_no": "Battlelands doesn't let you see the latest games played yet, maybe soon ?"
+      },
+      "global": {
+        "nameColor": {
+          "title": "Name Color",
+          "undefined": "No name color"
+        },
+        "skin": {
+          "title": "Equipped Skin",
+          "undefined": "No skin equipped"
+        },
+        "banned": {
+          "title": "Banned Player",
+          "yes": "Yes",
+          "no": "No"
+        },
+        "friendCode": "Friend Code",
+        "created": "Account Creation Date",
+        "lastLogin": "Last Login Date"
+      },
+      "stats": {
+        "wins": "Total Number of Win",
+        "xp": "XP",
+        "kills": "Numner of Kill",
+        "matchesPlayed": "Number of Match Played",
+        "trophiesSeason14": "Number of Trophy",
+        "damage": "Number of Damage Dealt"
+      },
+      "error": {
+        "undefined": {
+          "title": "Player Not Found",
+          "description": "This player wasn't found in the Battlelands data."
+        }
+      }
     }
   },
   "container": {
@@ -36,13 +86,11 @@
       },
       "join": {
         "title": "Guild Created",
-        "description1": "was invited by",
-        "description2": "and",
-        "description3": "now has"
+        "description": "{{robotName}}{{#if inviter}} was invited by {{inviter}} and{{/if}} now has {{serverNumber}} {{plural:serverNumber|one=server|other=servers}}."
       },
       "leave": {
         "title": "Guild Deleted",
-        "description1": "leave a guild and now has"
+        "description": "{{robotName}} now has {{serverNumber}} {{plural:serverNumber|one=server|other=servers}}."
       },
       "guilds": { "singular": "guild", "plural": "guilds" },
       "name": "Name",
