@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "cheerio": "^1.2.0",
-    "cron": "^4.4.0",
+    "cron": "^5.0.1",
     "discord.js": "^14.26.4",
     "dotenv": "^18.0.10",
     "mongoose": "^9.9.1",
